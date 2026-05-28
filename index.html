@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#0d0015"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="St. Joseph's"/>
+<title>St. Joseph's Orthodox Church</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon.jpg"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0015;font-family:Georgia,serif;color:#f0eaff;min-height:100vh}
+#root{min-height:100vh}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(180,120,255,0.3);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyD9kF_cCwH8dN6y_ZbAveys9XbdiuKyLBM",
+    authDomain: "stjosephs-church.firebaseapp.com",
+    databaseURL: "https://stjosephs-church-default-rtdb.firebaseio.com",
+    projectId: "stjosephs-church",
+    storageBucket: "stjosephs-church.firebasestorage.app",
+    messagingSenderId: "712469626218",
+    appId: "1:712469626218:web:b1bce2ad48a51347c47913"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window.__firebase = { db, ref, onValue, set };
+</script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="app.js" type="text/babel"></script>
+</body>
+</html>
